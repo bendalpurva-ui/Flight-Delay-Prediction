@@ -1,4 +1,5 @@
-
+import joblib
+from huggingface_hub import hf_hub_download
 import streamlit as st
 import pandas as pd
 import joblib
@@ -28,9 +29,11 @@ st.set_page_config(
 
 @st.cache_resource
 def load_model():
-    return joblib.load(
-        "saved_model/flight_delay_model.pkl"
+    model_path = hf_hub_download(
+        repo_id="Purvaa22/flight-delay-model",
+        filename="flight_delay_model.pkl"
     )
+    return joblib.load(model_path)
 
 @st.cache_data
 def load_data():
